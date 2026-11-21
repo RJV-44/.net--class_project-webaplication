@@ -1,0 +1,31 @@
+<%--
+    ===================================================================
+    LIGHT THEME SKIN DEFINITIONS (App_Themes/Light/Light.skin)
+    Defines control styling rules and CSS mappings for Light Theme
+    ===================================================================
+--%>
+
+<%-- Buttons --%>
+<asp:Button runat="server" CssClass="theme-btn theme-btn-primary" />
+<asp:Button runat="server" SkinID="SecondaryBtn" CssClass="theme-btn theme-btn-secondary" />
+<asp:Button runat="server" SkinID="SuccessBtn" CssClass="theme-btn theme-btn-success" />
+<asp:Button runat="server" SkinID="OutlineBtn" CssClass="theme-btn theme-btn-outline" />
+
+<%-- Inputs --%>
+<asp:TextBox runat="server" CssClass="theme-input" />
+<asp:DropDownList runat="server" CssClass="theme-select" />
+
+<%-- Labels --%>
+<asp:Label runat="server" CssClass="theme-label" />
+<asp:Label runat="server" SkinID="TitleLabel" CssClass="theme-title" />
+<asp:Label runat="server" SkinID="SubtitleLabel" CssClass="theme-subtitle" />
+<asp:Label runat="server" SkinID="BadgeLabel" CssClass="theme-badge" />
+
+<%-- Containers / Panels --%>
+<asp:Panel runat="server" CssClass="theme-card" />
+<asp:Panel runat="server" SkinID="HeaderPanel" CssClass="theme-header-box" />
+
+<%-- Images --%>
+<asp:Image runat="server" CssClass="theme-img" />
+<asp:Image runat="server" SkinID="ProfileAvatar" CssClass="profile-avatar-img" />
+<asp:Image runat="server" SkinID="GalleryThumb" CssClass="gallery-img-tag" />

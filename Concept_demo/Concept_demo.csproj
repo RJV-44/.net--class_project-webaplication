@@ -46,6 +46,7 @@
     <Compile Include="abstract.cs" />
     <Compile Include="Collection.cs" />
     <Compile Include="Constructor.cs" />
+    <Compile Include="constructor_example.cs" />
     <Compile Include="Deligates.cs" />
     <Compile Include="Employee.cs" />
     <Compile Include="method.cs" />

@@ -1,0 +1,120 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="PersonalWebsite.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title runat="server" id="pageTitle">StockForge | Hardware Supply Management System</title>
+    <link rel="stylesheet" href="Content/Site.css" type="text/css" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!-- Site Header & Global Navigation -->
+        <header class="site-header">
+            <div class="header-inner">
+                <!-- Branding -->
+                <a href="<%= ResolveUrl("~/Default.aspx") %>" class="brand-section">
+                    <img src="<%= ResolveUrl("~/Images/logo.svg") %>" alt="StockForge Logo" class="brand-logo" />
+                    <div class="brand-text">
+                        <h1>StockForge</h1>
+                        <span>Hardware Supply Management · Rajvi Lunagariya (24SOECE11019)</span>
+                    </div>
+                </a>
+
+                <!-- Global Navigation Bar -->
+                <nav>
+                    <ul class="main-nav">
+                        <li>
+                            <a href="<%= ResolveUrl("~/Default.aspx") %>" class="nav-link <%= Request.Path.EndsWith("Default.aspx") || Request.Path.EndsWith("/") ? "active" : "" %>">
+                                🏠 Home &amp; Overview
+                            </a>
+                        </li>
+                        <li>
+                            <a href="<%= ResolveUrl("~/Resume.aspx") %>" class="nav-link <%= Request.Path.EndsWith("Resume.aspx") ? "active" : "" %>">
+                                📄 Developer Profile &amp; CV
+                            </a>
+                        </li>
+                        <li>
+                            <a href="<%= ResolveUrl("~/Gallery.aspx") %>" class="nav-link <%= Request.Path.EndsWith("Gallery.aspx") ? "active" : "" %>">
+                                🖼️ System Modules Gallery
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Header Actions / Dynamic Theme Selector -->
+                <div class="header-actions">
+                    <div class="theme-selector-box">
+                        <label for="<%= ddlTheme.ClientID %>">🎨 Theme:</label>
+                        <asp:DropDownList ID="ddlTheme" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlTheme_SelectedIndexChanged">
+                            <asp:ListItem Text="☀️ Light Theme" Value="Light" />
+                            <asp:ListItem Text="🌙 Dark Theme" Value="Dark" />
+                            <asp:ListItem Text="🌊 Ocean Blue" Value="OceanBlue" />
+                        </asp:DropDownList>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Context & Breadcrumb Bar -->
+        <div class="context-bar no-print">
+            <ul class="breadcrumb-list">
+                <li><a href="<%= ResolveUrl("~/Default.aspx") %>">StockForge Project</a></li>
+                <li class="breadcrumb-separator">/</li>
+                <li>
+                    <strong>
+                        <%= Request.Path.EndsWith("Resume.aspx") ? "Developer Resume & System Architecture" : 
+                            Request.Path.EndsWith("Gallery.aspx") ? "StockForge Modules & Figma Screen Gallery" : "Project Overview & Theme Engine" %>
+                    </strong>
+                </li>
+            </ul>
+            <div class="status-pill">
+                <span class="status-dot"></span>
+                <span>Active Theme: <strong><asp:Label ID="lblCurrentThemeBadge" runat="server" /></strong></span>
+            </div>
+        </div>
+
+        <!-- Main Body Content Placeholder for Content Pages -->
+        <main class="main-wrapper">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </main>
+
+        <!-- Global Site Footer -->
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <div class="footer-col">
+                    <h3>StockForge</h3>
+                    <p>
+                        A comprehensive Hardware Supply Business Management System developed with ASP.NET Web Forms.
+                        Showcasing standardized Master Pages, central application shell, dynamic multi-theme skins (Light, Dark, Ocean Blue),
+                        developer profile, and interactive module galleries.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h3>Project Navigation</h3>
+                    <p><a href="<%= ResolveUrl("~/Default.aspx") %>">🏠 Project Overview &amp; Live Skin Engine</a></p>
+                    <p><a href="<%= ResolveUrl("~/Resume.aspx") %>">📄 Developer Resume &amp; System Specs</a></p>
+                    <p><a href="<%= ResolveUrl("~/Gallery.aspx") %>">🖼️ StockForge Modules &amp; UI Gallery</a></p>
+                </div>
+                <div class="footer-col">
+                    <h3>Technical Architecture</h3>
+                    <p>• ASP.NET Web Forms (.NET Framework 4.8)</p>
+                    <p>• Unified Master Page (Site.Master)</p>
+                    <p>• App_Themes (Light, Dark, OceanBlue)</p>
+                    <p>• Control Skinning (.skin files)</p>
+                    <p>• Currency Engine: Indian Rupee (₹ / INR)</p>
+                    <p>• Developer: Rajvi Lunagariya (24SOECE11019)</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <%= DateTime.Now.Year %> StockForge · Rajvi Lunagariya (Enrollment: 24SOECE11019). All rights reserved.</p>
+                <p>Server Time: <asp:Label ID="lblServerTime" runat="server" /></p>
+            </div>
+        </footer>
+    </form>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="uiBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="600" height="400" fill="url(#uiBg)"/>
+  
+  <!-- UI Card 1 (Analytics) -->
+  <g filter="url(#softShadow)">
+    <rect x="50" y="50" width="230" height="150" rx="12" fill="#ffffff"/>
+    <rect x="70" y="70" width="35" height="35" rx="8" fill="#dbeafe"/>
+    <circle cx="87" cy="87" r="8" fill="#2563eb"/>
+    <rect x="115" y="72" width="70" height="10" rx="5" fill="#1e293b"/>
+    <rect x="115" y="90" width="45" height="8" rx="4" fill="#94a3b8"/>
+    <!-- Mini Chart -->
+    <path d="M70 160 L110 140 L150 150 L190 120 L230 130 L250 110" stroke="#2563eb" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="250" cy="110" r="4" fill="#2563eb"/>
+  </g>
+
+  <!-- UI Card 2 (User Profile) -->
+  <g filter="url(#softShadow)">
+    <rect x="310" y="50" width="240" height="150" rx="12" fill="#ffffff"/>
+    <circle cx="350" cy="90" r="22" fill="#e0e7ff"/>
+    <circle cx="350" cy="85" r="10" fill="#6366f1"/>
+    <rect x="385" y="75" width="80" height="12" rx="6" fill="#1e293b"/>
+    <rect x="385" y="94" width="55" height="8" rx="4" fill="#94a3b8"/>
+    <!-- Action button in card -->
+    <rect x="330" y="140" width="90" height="32" rx="8" fill="#6366f1"/>
+    <rect x="430" y="140" width="90" height="32" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  </g>
+
+  <!-- UI Card 3 (Design System Color Swatches) -->
+  <g filter="url(#softShadow)">
+    <rect x="50" y="230" width="500" height="120" rx="12" fill="#ffffff"/>
+    <text x="75" y="260" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1e293b">Core Theme Palette Tokens</text>
+    <rect x="75" y="280" width="70" height="45" rx="6" fill="#2563eb"/>
+    <rect x="160" y="280" width="70" height="45" rx="6" fill="#6366f1"/>
+    <rect x="245" y="280" width="70" height="45" rx="6" fill="#0284c7"/>
+    <rect x="330" y="280" width="70" height="45" rx="6" fill="#10b981"/>
+    <rect x="415" y="280" width="70" height="45" rx="6" fill="#f59e0b"/>
+    <rect x="500" y="280" width="30" height="45" rx="6" fill="#ef4444"/>
+  </g>
+</svg>

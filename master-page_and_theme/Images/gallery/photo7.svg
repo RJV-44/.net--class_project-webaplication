@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="teamBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#047857" />
+      <stop offset="100%" stop-color="#064e3b" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#teamBg)"/>
+  
+  <!-- Large Whiteboard -->
+  <rect x="100" y="40" width="400" height="230" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="6"/>
+  <rect x="180" y="270" width="240" height="10" fill="#64748b"/>
+  <!-- Sticky notes on Whiteboard -->
+  <rect x="130" y="70" width="50" height="45" fill="#fef08a"/>
+  <rect x="190" y="70" width="50" height="45" fill="#bae6fd"/>
+  <rect x="250" y="70" width="50" height="45" fill="#fbcfe8"/>
+  <rect x="130" y="130" width="50" height="45" fill="#bbf7d0"/>
+  <rect x="190" y="130" width="50" height="45" fill="#fef08a"/>
+  <!-- Architecture diagram on Whiteboard -->
+  <rect x="330" y="80" width="70" height="40" rx="4" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <text x="365" y="105" font-family="Arial, sans-serif" font-size="11" fill="#2563eb" text-anchor="middle">API GW</text>
+  <line x1="400" y1="100" x2="430" y2="100" stroke="#0f172a" stroke-width="2"/>
+  <rect x="430" y="80" width="55" height="40" rx="4" fill="none" stroke="#059669" stroke-width="2"/>
+  <text x="457" y="105" font-family="Arial, sans-serif" font-size="11" fill="#059669" text-anchor="middle">AUTH</text>
+
+  <line x1="365" y1="120" x2="365" y2="150" stroke="#0f172a" stroke-width="2"/>
+  <rect x="330" y="150" width="70" height="40" rx="4" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  <text x="365" y="175" font-family="Arial, sans-serif" font-size="11" fill="#7c3aed" text-anchor="middle">DATABASE</text>
+
+  <!-- Team Members discussing -->
+  <!-- Person 1 (Left) -->
+  <circle cx="180" cy="300" r="18" fill="#fdba74"/>
+  <path d="M150 380 C150 330, 210 330, 210 380 Z" fill="#1e293b"/>
+  <!-- Arm pointing -->
+  <line x1="190" y1="330" x2="240" y2="280" stroke="#fdba74" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Person 2 (Center-Right) -->
+  <circle cx="420" cy="295" r="18" fill="#fcd34d"/>
+  <path d="M390 380 C390 325, 450 325, 450 380 Z" fill="#2563eb"/>
+
+  <!-- Person 3 (Right) -->
+  <circle cx="510" cy="310" r="16" fill="#fca5a5"/>
+  <path d="M485 390 C485 340, 535 340, 535 390 Z" fill="#475569"/>
+</svg>

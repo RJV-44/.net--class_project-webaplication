@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#1e40af" />
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffdfba" />
+      <stop offset="100%" stop-color="#f5c29b" />
+    </linearGradient>
+    <linearGradient id="suitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+  </defs>
+  <!-- Background Circle -->
+  <circle cx="100" cy="100" r="96" fill="url(#bgGrad)"/>
+  <circle cx="100" cy="100" r="92" fill="#eff6ff"/>
+  
+  <!-- Suit / Shoulders -->
+  <path d="M40 200 C40 148, 70 135, 100 135 C130 135, 160 148, 160 200 Z" fill="url(#suitGrad)"/>
+  
+  <!-- Shirt & Tie -->
+  <polygon points="90,135 110,135 105,175 95,175" fill="#ffffff"/>
+  <polygon points="97,140 103,140 105,185 100,195 95,185" fill="#2563eb"/>
+
+  <!-- Neck -->
+  <rect x="86" y="110" width="28" height="30" rx="6" fill="#f5c29b"/>
+  
+  <!-- Head & Ears -->
+  <circle cx="70" cy="95" r="10" fill="#f5c29b"/>
+  <circle cx="130" cy="95" r="10" fill="#f5c29b"/>
+  <ellipse cx="100" cy="95" rx="34" ry="42" fill="url(#skinGrad)"/>
+  
+  <!-- Hair -->
+  <path d="M66 85 C66 50, 80 40, 100 40 C120 40, 134 50, 134 85 C125 70, 115 65, 100 65 C85 65, 75 70, 66 85 Z" fill="#332211"/>
+  
+  <!-- Eyes & Eyebrows -->
+  <ellipse cx="88" cy="92" rx="4" ry="3" fill="#1e293b"/>
+  <ellipse cx="112" cy="92" rx="4" ry="3" fill="#1e293b"/>
+  <path d="M82 85 Q88 82 94 85" stroke="#332211" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M106 85 Q112 82 118 85" stroke="#332211" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  
+  <!-- Glasses -->
+  <rect x="78" y="86" width="20" height="15" rx="4" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+  <rect x="102" y="86" width="20" height="15" rx="4" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+  <line x1="98" y1="92" x2="102" y2="92" stroke="#2563eb" stroke-width="2.5"/>
+
+  <!-- Smile -->
+  <path d="M91 115 Q100 124 109 115" stroke="#a35438" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="gradBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#312e81" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#gradBg)"/>
+  
+  <!-- Confetti / Stars -->
+  <polygon points="120,60 123,68 131,68 125,73 127,81 120,76 113,81 115,73 109,68 117,68" fill="#fbbf24"/>
+  <polygon points="460,80 463,88 471,88 465,93 467,101 460,96 453,101 455,93 449,88 457,88" fill="#fbbf24"/>
+  <polygon points="280,40 283,48 291,48 285,53 287,61 280,56 273,61 275,53 269,48 277,48" fill="#f43f5e"/>
+  <circle cx="200" cy="90" r="4" fill="#38bdf8"/>
+  <circle cx="380" cy="60" r="5" fill="#34d399"/>
+  <circle cx="500" cy="140" r="4" fill="#f472b6"/>
+  <circle cx="80" cy="120" r="4" fill="#fbbf24"/>
+
+  <!-- Graduation Cap (Mortarboard) -->
+  <polygon points="300,100 440,140 300,180 160,140" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+  <path d="M220 160 L220 200 C220 225, 380 225, 380 200 L380 160" fill="#0f172a"/>
+  <!-- Tassel -->
+  <circle cx="300" cy="140" r="6" fill="#fbbf24"/>
+  <path d="M300 140 Q380 150 400 190" stroke="#fbbf24" stroke-width="3" fill="none"/>
+  <rect x="396" y="190" width="8" height="22" rx="2" fill="#fbbf24"/>
+
+  <!-- Diploma Scroll -->
+  <rect x="220" y="270" width="160" height="40" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="285" y="265" width="30" height="50" rx="4" fill="#dc2626"/>
+  <path d="M290 315 L285 335 L300 325 L315 335 L310 315 Z" fill="#dc2626"/>
+
+  <text x="300" y="365" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">MASTER OF SCIENCE IN COMPUTER SCIENCE</text>
+</svg>
