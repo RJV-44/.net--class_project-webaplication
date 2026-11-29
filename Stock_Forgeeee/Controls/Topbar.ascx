@@ -71,24 +71,26 @@
         <div style="position: relative;">
             <a href="javascript:void(0)" onclick="toggleUserDropdown(event)" class="topbar-user-btn" style="display: flex; align-items: center; gap: 8px; text-decoration: none; cursor: pointer; padding: 4px 6px; border-radius: 6px; transition: background 0.15s ease;" onmouseover="this.style.background='#F9FAFB'" onmouseout="this.style.background='transparent'" title="User Menu">
                 <div style="width: 32px; height: 32px; border-radius: 50%; background: #006C44; color: #FFFFFF; font-weight: 600; font-size: 11.5px; display: flex; align-items: center; justify-content: center; letter-spacing: 0.3px; flex-shrink: 0;">
-                    WM
+                    <%= DisplayInitials %>
                 </div>
-                <span class="topbar-user-name" style="font-size: 13px; font-weight: 500; color: #111827;">Warehouse Manager</span>
+                <span class="topbar-user-name" style="font-size: 13px; font-weight: 500; color: #111827;"><%= DisplayName %></span>
                 <i class="bi bi-chevron-down topbar-user-chevron" style="font-size: 11px; color: #6B7280;"></i>
             </a>
 
             <!-- Dropdown Menu -->
             <div id="topbarUserDropdown" style="display: none; position: absolute; right: 0; top: calc(100% + 8px); background: #ffffff; border: 1px solid #E5E7EB; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); width: 220px; z-index: 1050; padding: 6px 0;">
                 <div style="padding: 10px 16px; border-bottom: 1px solid #E5E7EB;">
-                    <div style="font-weight: 600; font-size: 13px; color: #111827;">Warehouse Manager</div>
-                    <div style="color: #6B7280; font-size: 11.5px;">admin@stockforge.in</div>
+                    <div style="font-weight: 600; font-size: 13px; color: #111827;"><%= DisplayName %></div>
+                    <div style="color: #6B7280; font-size: 11.5px;"><%= DisplayEmail %></div>
                 </div>
                 <a href="<%= ResolveUrl("~/Account/MyProfile.aspx") %>" style="display: flex; align-items: center; gap: 10px; padding: 9px 16px; font-size: 13px; color: #374151; text-decoration: none;" onmouseover="this.style.background='#F9FAFB'" onmouseout="this.style.background='transparent'">
                     <i class="bi bi-person" style="color: #006C44;"></i> My Profile
                 </a>
+                <% if (CanManageUsers) { %>
                 <a href="<%= ResolveUrl("~/Users/UserManagement.aspx") %>" style="display: flex; align-items: center; gap: 10px; padding: 9px 16px; font-size: 13px; color: #374151; text-decoration: none;" onmouseover="this.style.background='#F9FAFB'" onmouseout="this.style.background='transparent'">
                     <i class="bi bi-people" style="color: #006C44;"></i> User Management
                 </a>
+                <% } %>
                 <a href="<%= ResolveUrl("~/Settings/Settings.aspx") %>" style="display: flex; align-items: center; gap: 10px; padding: 9px 16px; font-size: 13px; color: #374151; text-decoration: none;" onmouseover="this.style.background='#F9FAFB'" onmouseout="this.style.background='transparent'">
                     <i class="bi bi-gear" style="color: #006C44;"></i> Settings
                 </a>

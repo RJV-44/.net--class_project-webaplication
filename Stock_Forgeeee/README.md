@@ -22,21 +22,21 @@ The following items describe the work still needed for a complete project.
 
 **Priority: Critical**
 
-- [ ] Replace the current email-format-only login validation with a database lookup.
-- [ ] Validate the submitted email, active status, role, and password hash against `dbo.Users`.
-- [ ] Store passwords using a secure password-hashing library or framework-approved implementation.
-- [ ] Remove plain-text password assumptions from login and registration.
-- [ ] Replace demo login sessions with controlled test accounts, or remove demo login buttons before deployment.
-- [ ] Store the authenticated user ID, name, email, and role in the session.
-- [ ] Clear stale authentication session data when a user logs out.
-- [ ] Create protected-page authorization logic.
-- [ ] Redirect unauthenticated users to `/Account/Login.aspx`.
-- [ ] Redirect unauthorized users to an access-denied page or dashboard.
-- [ ] Implement access restrictions for System Admin, Manager, and Staff roles.
-- [ ] Enforce role permissions on both UI controls and server-side actions.
-- [ ] Record successful and failed login attempts in `dbo.UserLoginHistory`.
-- [ ] Add account lockout or configurable failed-login protection.
-- [ ] Configure secure session timeout and cookie settings.
+- [x] Replace the current email-format-only login validation with a database lookup.
+- [x] Validate the submitted email, active status, role, and password hash against `dbo.Users`.
+- [x] Store passwords using a secure password-hashing library or framework-approved implementation.
+- [x] Remove plain-text password assumptions from login and registration.
+- [x] Replace demo login sessions with controlled test accounts, or remove demo login buttons before deployment.
+- [x] Store the authenticated user ID, name, email, and role in the session.
+- [x] Clear stale authentication session data when a user logs out.
+- [x] Create protected-page authorization logic.
+- [x] Redirect unauthenticated users to `/Account/Login.aspx`.
+- [x] Redirect unauthorized users to an access-denied page or dashboard.
+- [x] Implement access restrictions for System Admin, Manager, and Staff roles.
+- [x] Enforce role permissions on both UI controls and server-side actions.
+- [x] Record successful and failed login attempts in `dbo.UserLoginHistory`.
+- [x] Add account lockout or configurable failed-login protection.
+- [x] Configure secure session timeout and cookie settings.
 - [ ] Enable HTTPS for production deployment.
 
 **Recommended acceptance criteria**
@@ -53,20 +53,20 @@ The following items describe the work still needed for a complete project.
 
 **Priority: Critical**
 
-- [ ] Save registration information to `dbo.StoreRegistrations`.
-- [ ] Save authorized users to `dbo.Users`.
-- [ ] Assign the default role during registration.
-- [ ] Verify that registration emails are unique.
+- [x] Save registration information to `dbo.StoreRegistrations`.
+- [x] Save authorized users to `dbo.Users`.
+- [x] Assign the default role during registration.
+- [x] Verify that registration emails are unique.
 - [ ] Validate store name, owner name, phone, email, password, category, and terms acceptance.
-- [ ] Hash passwords before registration and reset operations.
+- [x] Hash passwords before registration and reset operations.
 - [ ] Generate a cryptographically secure password-reset token.
 - [ ] Store only the token hash and expiration in `dbo.PasswordResetTokens`.
 - [ ] Expire and invalidate password-reset tokens after use.
 - [ ] Prevent reset requests for invalid or inactive accounts from leaking account status.
 - [ ] Configure email delivery for password-reset links.
 - [ ] Add a working reset-link URL for deployed environments.
-- [ ] Connect profile loading to the authenticated database user.
-- [ ] Save profile name, phone, and other allowed fields.
+- [x] Connect profile loading to the authenticated database user.
+- [x] Save profile name, phone, and other allowed fields.
 - [ ] Add a password-change workflow with the current-password check.
 - [ ] Upload and validate profile images if the feature is retained.
 
@@ -477,10 +477,10 @@ The project should be considered complete when:
 The following areas require implementation or verification before the application should be considered production-ready:
 
 1. **Real authentication**
-   - Replace form-format and session-only login with a database credential lookup.
-   - Verify password hashes rather than accepting any valid-looking email/password combination.
-   - Remove or restrict demo-admin and demo-manager session shortcuts.
-   - Add role- and permission-based authorization to protected pages.
+   - Database-backed credential lookup and PBKDF2 password verification are implemented.
+   - Failed-login lockout and login/logout history are implemented.
+   - Protected routes and role-based UI/server restrictions are implemented.
+   - Remaining deployment task: enable HTTPS in the production environment.
 
 2. **Database-backed CRUD**
    - Complete repository/service implementations for customers, suppliers, products, purchases, sales, inventory, users, settings, and notifications.
