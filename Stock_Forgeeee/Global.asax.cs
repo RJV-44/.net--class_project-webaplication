@@ -1,4 +1,5 @@
 using System;
+using System.Configuration;
 using System.Data.SqlClient;
 using System.Web;
 using Stock_Forgeeee.DataAccess;
@@ -20,6 +21,9 @@ namespace Stock_Forgeeee
         {
             HttpContext context = HttpContext.Current;
             if (context == null)
+                return;
+
+            if (EnforceProductionHttps(context))
                 return;
 
             string path = context.Request.AppRelativeCurrentExecutionFilePath;
@@ -110,6 +114,71 @@ namespace Stock_Forgeeee
                     false);
                 context.ApplicationInstance.CompleteRequest();
             }
+        }
+
+        public static bool IsHttpsRequest(HttpRequest request)
+        {
+            if (request == null)
+                return false;
+
+            if (request.IsSecureConnection)
+                return true;
+
+            string forwardedProto = request.Headers["X-Forwarded-Proto"];
+            return string.Equals(forwardedProto, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase);
+        }
+
+        public static bool IsHttpsEnforcementEnabled(HttpContext context)
+        {
+            string setting = ConfigurationManager.AppSettings["EnforceHttps"];
+            if (!string.IsNullOrWhiteSpace(setting))
+            {
+                bool configured;
+                if (bool.TryParse(setting.Trim(), out configured))
+                    return configured;
+            }
+
+            return context != null && !context.IsDebuggingEnabled && !context.Request.IsLocal;
+        }
+
+        private static bool EnforceProductionHttps(HttpContext context)
+        {
+            if (context == null || context.Request == null)
+                return false;
+
+            if (IsHttpsRequest(context.Request))
+            {
+                int maxAgeSeconds = 31536000;
+                string rawMaxAge = ConfigurationManager.AppSettings["HstsMaxAgeSeconds"];
+                int parsedMaxAge;
+                if (!string.IsNullOrWhiteSpace(rawMaxAge) &&
+                    int.TryParse(rawMaxAge.Trim(), out parsedMaxAge) &&
+                    parsedMaxAge >= 0)
+                {
+                    maxAgeSeconds = parsedMaxAge;
+                }
+
+                if (maxAgeSeconds > 0 && IsHttpsEnforcementEnabled(context))
+                {
+                    context.Response.Headers["Strict-Transport-Security"] =
+                        "max-age=" + maxAgeSeconds + "; includeSubDomains";
+                }
+                return false;
+            }
+
+            if (!IsHttpsEnforcementEnabled(context))
+                return false;
+
+            var httpsUrl = new UriBuilder(context.Request.Url)
+            {
+                Scheme = Uri.UriSchemeHttps,
+                Port = -1
+            };
+
+            context.Response.StatusCode = 301;
+            context.Response.RedirectLocation = httpsUrl.Uri.AbsoluteUri;
+            context.ApplicationInstance.CompleteRequest();
+            return true;
         }
 
         private static bool IsAdmin(string role)

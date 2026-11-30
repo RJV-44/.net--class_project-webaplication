@@ -68,7 +68,18 @@ namespace Stock_Forgeeee.Account
                 1, result.User.Email, DateTime.Now, DateTime.Now.AddMinutes(20),
                 chkRemember.Checked, result.User.RoleName, FormsAuthentication.FormsCookiePath);
             string encryptedTicket = FormsAuthentication.Encrypt(ticket);
-            Response.Cookies.Add(new System.Web.HttpCookie(FormsAuthentication.FormsCookieName, encryptedTicket));
+            var authCookie = new System.Web.HttpCookie(FormsAuthentication.FormsCookieName, encryptedTicket)
+            {
+                HttpOnly = true,
+                Secure = FormsAuthentication.RequireSSL || Request.IsSecureConnection,
+                SameSite = System.Web.SameSiteMode.Lax,
+                Path = FormsAuthentication.FormsCookiePath
+            };
+            if (chkRemember.Checked)
+            {
+                authCookie.Expires = ticket.Expiration;
+            }
+            Response.Cookies.Add(authCookie);
 
             Response.Redirect(GetSafeReturnUrl());
         }
