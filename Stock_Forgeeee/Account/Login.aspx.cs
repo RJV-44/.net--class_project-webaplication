@@ -81,14 +81,21 @@ namespace Stock_Forgeeee.Account
             }
             Response.Cookies.Add(authCookie);
 
-            Response.Redirect(GetSafeReturnUrl());
+            Response.Redirect(GetSafeReturnUrl(), false);
+            Context.ApplicationInstance.CompleteRequest();
         }
 
         private string GetSafeReturnUrl()
         {
             string returnUrl = Request.QueryString["ReturnUrl"];
-            if (!string.IsNullOrWhiteSpace(returnUrl) && returnUrl.StartsWith("/"))
+            if (!string.IsNullOrWhiteSpace(returnUrl) &&
+                returnUrl.StartsWith("/", StringComparison.Ordinal) &&
+                !returnUrl.StartsWith("//", StringComparison.Ordinal) &&
+                returnUrl.IndexOf("/account/login.aspx", StringComparison.OrdinalIgnoreCase) < 0 &&
+                !string.Equals(returnUrl, "/login.aspx", StringComparison.OrdinalIgnoreCase))
+            {
                 return ResolveUrl(returnUrl);
+            }
             return ResolveUrl("~/Dashboard.aspx");
         }
     }

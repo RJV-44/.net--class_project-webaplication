@@ -23,7 +23,13 @@ namespace Stock_Forgeeee
             if (context == null)
                 return;
 
-            if (EnforceProductionHttps(context))
+            EnforceProductionHttps(context);
+        }
+
+        protected void Application_AcquireRequestState(object sender, EventArgs e)
+        {
+            HttpContext context = HttpContext.Current;
+            if (context == null || context.Request == null)
                 return;
 
             string path = context.Request.AppRelativeCurrentExecutionFilePath;
@@ -53,7 +59,8 @@ namespace Stock_Forgeeee
                 context.Response.Redirect(
                     context.Response.ApplyAppPathModifier("~/Account/Login.aspx") +
                     "?ReturnUrl=" + context.Server.UrlEncode(context.Request.RawUrl),
-                    true);
+                    false);
+                context.ApplicationInstance.CompleteRequest();
                 return;
             }
 
@@ -63,28 +70,32 @@ namespace Stock_Forgeeee
 
             if (path.IndexOf("/users/", StringComparison.OrdinalIgnoreCase) >= 0)
             {
-                context.Response.Redirect("~/Dashboard.aspx?denied=1", true);
+                context.Response.Redirect("~/Dashboard.aspx?denied=1", false);
+                context.ApplicationInstance.CompleteRequest();
                 return;
             }
 
             if (path.IndexOf("/settings/", StringComparison.OrdinalIgnoreCase) >= 0 &&
                 !IsManager(role))
             {
-                context.Response.Redirect("~/Dashboard.aspx?denied=1", true);
+                context.Response.Redirect("~/Dashboard.aspx?denied=1", false);
+                context.ApplicationInstance.CompleteRequest();
                 return;
             }
 
             if (path.IndexOf("/purchases/", StringComparison.OrdinalIgnoreCase) >= 0 &&
                 !ReportAccessGuard.HasPurchasesAccess(context.Session))
             {
-                context.Response.Redirect("~/Dashboard.aspx?denied=1", true);
+                context.Response.Redirect("~/Dashboard.aspx?denied=1", false);
+                context.ApplicationInstance.CompleteRequest();
                 return;
             }
 
             if (path.IndexOf("/reports/", StringComparison.OrdinalIgnoreCase) >= 0 &&
                 !ReportAccessGuard.HasReportsAccess(context.Session))
             {
-                context.Response.Redirect("~/Dashboard.aspx?denied=1", true);
+                context.Response.Redirect("~/Dashboard.aspx?denied=1", false);
+                context.ApplicationInstance.CompleteRequest();
             }
         }
 
